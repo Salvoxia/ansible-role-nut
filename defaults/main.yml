@@ -14,7 +14,7 @@ nut_install_from_source: false
 # Git source repository to use when installing NUT from source
 nut_source_repository: https://github.com/networkupstools/nut.git
 # The Git tag to compile when installing NUT from source
-nut_source_tag: v2.8.2
+nut_source_tag: v2.8.5
 # The NUT drivers to configure NUT with when installing from source. This variable only has any effect
 # if nut_install_from_source is set to true.
 nut_drivers: []

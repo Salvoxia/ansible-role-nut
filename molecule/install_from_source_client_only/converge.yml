@@ -5,7 +5,7 @@
   roles:
     - role: salvoxia.nut
       nut_install_from_source: true
-      nut_source_tag: v2.8.2
+      nut_source_tag: v2.8.5
       nut_packages:
         - nut-client
       nut_users:
