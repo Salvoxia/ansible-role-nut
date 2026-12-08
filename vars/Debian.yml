@@ -6,7 +6,6 @@ __nut_is_supported_os: true
 __nut_supported_os_versions:
   - '11'
   - '12'
-  - '13'
 __nut_apt_source: 'http://deb.debian.org/debian'
 
 __nut_packages_to_drivers:
