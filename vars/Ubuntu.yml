@@ -6,6 +6,7 @@ __nut_is_supported_os: true
 __nut_supported_os_versions:
   - '22'
   - '24'
+  - '26'
 __nut_apt_source: 'http://archive.ubuntu.com/ubuntu'
 
 __nut_packages_to_drivers:
