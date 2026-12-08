@@ -1,0 +1,30 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "NUT version built from source: role default, README and Molecule scenarios",
+      "managerFilePatterns": [
+        "/^defaults/main\\.yml$/",
+        "/^README\\.md$/",
+        "/^molecule/.+\\.yml$/"
+      ],
+      "matchStrings": [
+        "nut_source_tag: (?<currentValue>v\\d+\\.\\d+\\.\\d+)",
+        "nut_installed_version == \"(?<currentValue>v\\d+\\.\\d+\\.\\d+)\"",
+        "Default: `(?<currentValue>v\\d+\\.\\d+\\.\\d+)`"
+      ],
+      "depNameTemplate": "networkupstools/nut",
+      "datasourceTemplate": "github-releases"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Ansible tools depend on each other; update them in one PR",
+      "matchManagers": ["pip_requirements"],
+      "matchPackageNames": ["ansible-core", "ansible-lint", "molecule", "molecule-plugins"],
+      "groupName": "Ansible tooling"
+    }
+  ]
+}
