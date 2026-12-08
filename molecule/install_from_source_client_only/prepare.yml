@@ -1,0 +1,13 @@
+---
+- name: Prepare
+  hosts: all
+  gather_facts: true
+  tasks:
+    - name: "Old Debian: Switch source repo to archive"
+      ansible.builtin.replace:
+        path: /etc/apt/sources.list
+        regexp: 'deb.debian.org'
+        replace: 'archive.debian.org'
+      when:
+        - ansible_distribution == 'Debian'
+        - ansible_distribution_major_version | int <= 11
