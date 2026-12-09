@@ -71,7 +71,7 @@ The URL to the Git Repository to compile NUT from.<br>Default: `https://github.c
 `nut_source_tag`
     </td>
     <td>
-The Git Tag to check out before compiling NUT.<br>Can be a branch name as well.<br>Default: `v2.8.2`
+The Git Tag to check out before compiling NUT.<br>Can be a branch name as well.<br>Default: `v2.8.5`
     </td>
   </tr>
   <tr>

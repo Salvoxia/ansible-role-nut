@@ -10,7 +10,7 @@
       ansible.builtin.assert:
         that:
           - nut_installed_version is defined
-          - nut_installed_version == "v2.8.2"
+          - nut_installed_version == "v2.8.5"
 
     - name: Gather installed services
       ansible.builtin.service_facts:
