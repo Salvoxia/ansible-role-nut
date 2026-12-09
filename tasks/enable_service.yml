@@ -1,0 +1,17 @@
+---
+- name: Determine service unit state
+  ansible.builtin.systemd_service:
+    name: "{{ service_name }}"
+  register: service_status
+
+# One-shot units that do not remain active after running (e.g. nut-driver-enumerator.service)
+# are only enabled: starting them on every run would never be idempotent.
+- name: Enable and start service
+  ansible.builtin.systemd_service:
+    name: "{{ service_name }}"
+    enabled: true
+    masked: false
+    state: "{{ omit if (service_status.status['Type'] | default('') == 'oneshot'
+                         and service_status.status['RemainAfterExit'] | default('no') == 'no')
+              else 'started' }}"
+  when: service_status.status['LoadState'] != 'not-found'

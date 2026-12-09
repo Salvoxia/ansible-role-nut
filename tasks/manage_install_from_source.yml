@@ -93,9 +93,16 @@
         group: root
         mode: '0755'
 
+    # Retried with a fresh package index: Ubuntu's security mirror occasionally serves an index
+    # that references package files it does not (yet) have, failing the install with 404 errors.
     - name: Install build dependencies
-      ansible.builtin.package:
+      ansible.builtin.apt:
         deb: "{{ nut_dir.path }}/{{ build_deps_kg['build-deps-package'] }}"
+        update_cache: true
+      register: __nut_build_deps_install
+      retries: 3
+      delay: 60
+      until: __nut_build_deps_install is succeeded
 
 - name: Build list of NUT drivers
   when: "__nut_reinstall
@@ -152,16 +159,6 @@
     name: nut-build-deps
     state: absent
   when: __nut_state == 'absent'
-
-- name: Define NUT services to enable
-  ansible.builtin.set_fact:
-    nut_services:
-      - nut-monitor.service
-
-- name: Add NUT services for NUT server
-  ansible.builtin.set_fact:
-    nut_services: "{{ nut_services + ['nut-server.service', 'nut-driver.service'] }}"
-  when: "'nut-server' in nut_packages"
 
 - name: Disable non-monitor services
   when: __nut_state == 'present' and 'nut-server' not in nut_packages
