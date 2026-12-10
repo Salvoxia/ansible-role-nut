@@ -84,7 +84,7 @@ jobs:
           python-version: '3.15'
 
       - name: Install Ansible.
-        run: pip3 install -c salvoxia.nut/requirements-dev.txt ansible-core
+        run: pip3 install -r salvoxia.nut/requirements-dev.txt
 
       - name: Trigger a new import on Galaxy.
         run: >-
