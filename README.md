@@ -338,7 +338,7 @@ All these variables are optional:
     </td>
     <td>
 
-Flag indicating whether to start the services appropriate for the installed `nut_packages` after configuration.<br>Default: `true`
+Flag indicating whether to start the services appropriate for the installed `nut_packages` after configuration.<br>The role enables, starts and restarts `nut-monitor.service` and, if `nut-server` is part of `nut_packages`, `nut-server.service` and the driver units (`nut-driver.service` for NUT 2.7.x; `nut-driver-enumerator.path`/`.service` and `nut-driver.target` with its per-UPS `nut-driver@<ups>.service` instances for NUT 2.8.x). Other units shipped by NUT, such as `nut-logger.service`, are left untouched.<br>Default: `true`
     </td>
   </tr>
   <tr>

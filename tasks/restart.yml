@@ -1,11 +1,10 @@
 ---
-- name: Get installed NUT services
-  ansible.builtin.include_tasks: get_installed_nut_services.yml
-  when: nut_enable_service
-
+# Restarts the services managed by the role (see __nut_services in main.yml), in list order.
+# Path units are only enabled, never restarted. Restarting nut-driver.target restarts every
+# nut-driver@<ups>.service instance, as these are PartOf the target.
 - name: "Restart nut."
   ansible.builtin.include_tasks: restart_service.yml
   loop_control:
     loop_var: service_name
-  loop: "{{ nut_services_installed | map(attribute='name') | list | difference(['nut-driver@.service', 'nut-udev-settle.service', 'nut-sleep.service']) }}"
+  loop: "{{ __nut_services | reject('search', '\\.path$') | list }}"
   when: nut_enable_service
